@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKAKSPRODUK - Marketplace</title>
+    <style>
+        /* --- CSS DASAR --- */
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            margin: 0; 
+            background: #0f172a; 
+            color: #fff; 
+            line-height: 1.6;
+            padding-top: 190px; 
+        }
+
+        /* --- HEADER & NAVIGASI FIXED --- */
+        .fixed-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: #1e293b;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            padding-bottom: 15px;
+        }
+        
+        header { 
+            color: white; 
+            padding: 1.5rem 1rem 10px 1rem; 
+            text-align: center; 
+        }
+
+        header h1 { 
+            margin: 0 0 10px 0; 
+            font-size: 2.2rem; 
+            cursor: pointer; 
+            letter-spacing: 1px;
+        }
+
+        .nav-container {
+            max-width: 700px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 0 15px;
+        }
+
+        @media (min-width: 600px) {
+            .nav-container { grid-template-columns: repeat(4, 1fr); }
+            body { padding-top: 170px; }
+        }
+
+        .nav-btn {
+            padding: 12px 5px;
+            font-size: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            font-weight: 800;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .btn-medsos { background: #3b5998; }
+        .btn-backup { background: #8e44ad; }
+        .btn-plugin { background: #f39c12; }
+        .btn-map    { background: #c0392b; }
+
+        .nav-btn:hover { transform: translateY(-2px); filter: brightness(1.2); }
+        .nav-btn.active { outline: 3px solid #fff; box-shadow: 0 0 20px rgba(255,255,255,0.4); }
+
+        /* --- KONTEN PRODUK --- */
+        .container {
+            max-width: 1200px;
+            margin: 10px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            border: 1px solid #334155;
+        }
+
+        /* --- SLIDER GAMBAR --- */
+        .slider { 
+            position: relative; 
+            width: 100%; 
+            aspect-ratio: 1216 / 768; 
+            background: #334155; 
+            overflow: hidden;
+        }
+
+        .slides { 
+            display: flex; 
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+
+        .slides img { 
+            width: 100%; 
+            height: 100%;
+            flex-shrink: 0; 
+            object-fit: cover; 
+        }
+
+        .slide-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(0,0,0,0.6); color: white; border: none;
+            width: 35px; height: 35px; cursor: pointer; border-radius: 50%;
+            font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+            z-index: 10;
+        }
+        .prev { left: 10px; } .next { right: 10px; }
+
+        /* --- INFO PRODUK --- */
+        .info { padding: 20px; text-align: center; }
+        .info h3 { margin: 0; font-size: 1.1rem; color: #fff; min-height: 2.2em; display: flex; align-items: center; justify-content: center; }
+        .price { color: #4ade80; font-weight: 800; font-size: 1.3rem; margin: 12px 0; display: block; }
+
+        .btn-main {
+            width: 100%; padding: 12px; margin-top: 8px;
+            border: none; border-radius: 8px; cursor: pointer; 
+            font-weight: bold; color: white; transition: 0.2s;
+        }
+        .desc-btn { background: #3b82f6; }
+        .order-btn { background: #22c55e; }
+
+        /* --- HALAMAN MEDSOS --- */
+        #medsos-page {
+            display: none;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .medsos-card {
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 1px solid #334155;
+        }
+
+        .medsos-card img { width: 60px; margin-bottom: 15px; }
+        .medsos-card h2 { margin: 0 0 10px 0; font-size: 1.5rem; }
+        .medsos-card p { color: #94a3b8; font-size: 0.95rem; margin-bottom: 20px; }
+
+        .btn-medsos-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .bg-discord { background: linear-gradient(90deg, #5865F2, #4752C4); }
+        .bg-wa { background: #25D366; }
+        .bg-tiktok { background: #000000; border: 1px solid #334155; }
+        .bg-youtube { background: #FF0000; }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none; position: fixed; top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.85); justify-content: center; align-items: center; 
+            z-index: 2000; backdrop-filter: blur(5px);
+        }
+        .modal-content { 
+            background: #1e293b; padding: 30px; width: 85%; max-width: 450px; 
+            max-height: 80vh; overflow-y: auto;
+            border-radius: 20px; position: relative; animation: slideIn 0.3s ease;
+        }
+        .modal-content h3 { border-bottom: 2px solid #3b82f6; padding-bottom: 10px; margin-top: 0; }
+        .modal-content ul { padding-left: 20px; text-align: left; margin: 10px 0; }
+        .modal-content li { margin-bottom: 5px; font-size: 0.9rem; color: #cbd5e1; }
+        @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        footer { text-align: center; padding: 40px 20px; background: #1a1a1a; color: #888; }
+        footer b { color: #fff; }
+    </style>
+</head>
+<body>
+
+<div class="fixed-top">
+    <header>
+        <h1 onclick="filterProduct('all')">🚀 AKAKSPRODUK</h1>
+    </header>
+    <div class="nav-container">
+        <button class="nav-btn btn-medsos" onclick="showMedsos()">Medsos</button>
+        <button class="nav-btn btn-backup" onclick="filterProduct('backup')">Backup</button>
+        <button class="nav-btn btn-plugin" onclick="filterProduct('plugin')">Plugin</button>
+        <button class="nav-btn btn-map" onclick="filterProduct('map')">Map</button>
+    </div>
+</div>
+
+<div class="container" id="product-container">
+    
+    <div class="card" data-category="backup"> 
+        <div class="slider">
+            <div class="slides" id="slide3"> 
+                <img src="https://i.ibb.co.com/RGhkzfym/IMG-20260329-WA0009.jpg" alt="mmorpg SMP 1">
+                <img src="https://i.ibb.co.com/8gFkd2d4/IMG-20260329-WA0010.jpg" alt="mmorpg SMP 2">
+                <img src="https://i.ibb.co.com/HfDW34Pn/IMG-20260329-WA0012.jpg" alt="MMORPG SMP 3">
+            </div>
+            <button class="slide-btn prev" onclick="slide('slide3', -1)">‹</button>
+            <button class="slide-btn next" onclick="slide('slide3', 1)">›</button>
+        </div>
+        <div class="info">
+            <h3>BACKUP MMORPG</h3> 
+            <div class="price">Rp 35.000</div> 
+            <button class="btn-main desc-btn" onclick="openDesc('modal3')">Lihat Deskripsi</button>
+            <button class="btn-main order-btn" onclick="order('BACKUP MMORPG')">Order Sekarang</button>
+        </div>
+    </div>
+
+    <div class="card" data-category="backup"> 
+        <div class="slider">
+            <div class="slides" id="slide1"> 
+                <img src="https://i.ibb.co.com/9m7jsBt2/download.webp" alt="Backup Donut 1">
+                <img src="https://i.ibb.co.com/KR3kLry/20260418-005306.jpg" alt="Backup Donut 2">
+            </div>
+            <button class="slide-btn prev" onclick="slide('slide1', -1)">‹</button>
+            <button class="slide-btn next" onclick="slide('slide1', 1)">›</button>
+        </div>
+        <div class="info">
+            <h3>BACKUP DONUT SMP</h3> 
+            <div class="price">Rp 30.000</div> 
+            <button class="btn-main desc-btn" onclick="openDesc('modal1')">Lihat Deskripsi</button>
+            <button class="btn-main order-btn" onclick="order('BACKUP DONUT SMP')">Order Sekarang</button>
+        </div>
+    </div>
+
+    <div class="card" data-category="backup"> 
+        <div class="slider">
+            <div class="slides" id="slide2"> 
+                <img src="https://via.placeholder.com/1216x768?text=Lifesteal+SMP+1" alt="Lifesteal 1">
+                <img src="https://via.placeholder.com/1216x768?text=Lifesteal+SMP+2" alt="Lifesteal 2">
+            </div>
+            <button class="slide-btn prev" onclick="slide('slide2', -1)">‹</button>
+            <button class="slide-btn next" onclick="slide('slide2', 1)">›</button>
+        </div>
+        <div class="info">
+            <h3>BACKUP LIFESTEAL SMP</h3> 
+            <div class="price">Rp 25.000</div> 
+            <button class="btn-main desc-btn" onclick="openDesc('modal2')">Lihat Deskripsi</button>
+            <button class="btn-main order-btn" onclick="order('BACKUP LIFESTEAL SMP')">Order Sekarang</button>
+        </div>
+    </div>
+
+</div>
+
+<div id="medsos-page">
+    <div class="medsos-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3670/3670157.png" alt="Discord">
+        <h2>Discord Server</h2>
+        <p>Bergabung dengan komunitas Minecraft terbesar. Dapatkan update terbaru dan diskusi dengan member lain.</p>
+        <a href="#" class="btn-medsos-action bg-discord">Join Discord</a>
+    </div>
+
+    <div class="medsos-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3670/3670051.png" alt="WA">
+        <h2>WhatsApp Channel</h2>
+        <p>Ikuti channel WhatsApp kami untuk mendapatkan notifikasi video terbaru dan info penting lainnya.</p>
+        <a href="#" class="btn-medsos-action bg-wa">Follow Channel</a>
+    </div>
+
+    <div class="medsos-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok">
+        <h2>TikTok</h2>
+        <p>Tonton konten short video Minecraft terbaik. Follow untuk tidak ketinggalan video-video viral!</p>
+        <a href="#" class="btn-medsos-action bg-tiktok">Follow TikTok</a>
+    </div>
+
+    <div class="medsos-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+        <h2>YouTube</h2>
+        <p>Subscribe channel YouTube kami untuk review lengkap server Minecraft dan konten menarik lainnya.</p>
+        <a href="#" class="btn-medsos-action bg-youtube">Subscribe</a>
+    </div>
+</div>
+
+<div id="modal-container">
+    <div class="modal" id="modal1"> 
+        <div class="modal-content">
+            <h3 style="margin-top:0;">Detail Backup Donut SMP</h3>
+            <p style="background: #334155; padding: 15px; border-radius: 10px; border-left: 5px solid #8e44ad;">
+                ✅ File Backup Premium & Aman<br>✅ Konfigurasi Rank Mirip Donut SMP
+            </p>
+            <button class="btn-main" style="background:#ff4757" onclick="closeDesc('modal1')">Tutup</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal2"> 
+        <div class="modal-content">
+            <h3 style="margin-top:0;">Detail Lifesteal SMP</h3>
+            <p style="background: #334155; padding: 15px; border-radius: 10px; border-left: 5px solid #8e44ad;">
+                ✅ Plugin Lifesteal Custom<br>✅ Sistem Heart-Withdraw
+            </p>
+            <button class="btn-main" style="background:#ff4757" onclick="closeDesc('modal2')">Tutup</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal3"> 
+        <div class="modal-content">
+            <h3>SELL BACKUP / SERVER SIAP PAKAI</h3>
+            <p style="color: #4ade80; font-weight: bold; text-align: center;">TEMA MMORPG SUPPORT JAVA & BEDROCK</p>
+            
+            <p><strong>🔥 Fitur:</strong></p>
+            <ul>
+                <li>Senjata Legend (Support Mcpe, Full Efek, Sound, Icon)</li>
+                <li>Custom World Premium (Iris)</li>
+                <li>16 Ranks & Kit System</li>
+                <li>Jobs & Quest System</li>
+                <li>Realistic Season & Realistic Fishing</li>
+                <li>Arena PVP & AFK Zone</li>
+                <li>RTP, Shop, Custom Tools Shop</li>
+                <li>Rewards, Bank, Vote, Claimland</li>
+                <li>Dan lain-lain...</li>
+            </ul>
+
+            <p><strong>🔌 Free Plugins Premium:</strong></p>
+            <ul>
+                <li>Iris Plugins</li>
+                <li>Unlimited Nametags</li>
+                <li>Litefish & MMOItems</li>
+                <li>Items Adder</li>
+                <li>+ 7 Premium Plugins Lainnya</li>
+            </ul>
+
+            <p style="text-align: center; border-top: 1px solid #334155; padding-top: 15px;">
+                <strong>Price:</strong> <span style="color: #4ade80;">35k (Backup Only)</span>
+            </p>
+            
+            <button class="btn-main" style="background:#ff4757" onclick="closeDesc('modal3')">Tutup</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 <b>AKAKSPRODUK</b> <br> 
+    <small>WhatsApp: 0881-5825-403</small>
+</footer>
+
+<script>
+    function showMedsos() {
+        document.getElementById('product-container').style.display = 'none';
+        document.getElementById('medsos-page').style.display = 'block';
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelector('.btn-medsos').classList.add('active');
+    }
+
+    function filterProduct(category) {
+        document.getElementById('medsos-page').style.display = 'none';
+        document.getElementById('product-container').style.display = 'grid';
+        
+        const cards = document.querySelectorAll('.card');
+        const buttons = document.querySelectorAll('.nav-btn');
+        buttons.forEach(btn => {
+            btn.classList.remove('active');
+            if(category !== 'all' && btn.innerText.toLowerCase().includes(category)) btn.classList.add('active');
+        });
+        cards.forEach(card => {
+            card.style.display = (category === 'all' || card.getAttribute('data-category') === category) ? 'block' : 'none';
+        });
+    }
+
+    let sliderStates = {};
+    function slide(id, dir) {
+        if (!sliderStates[id]) sliderStates[id] = 0;
+        const container = document.getElementById(id);
+        const total = container.children.length;
+        sliderStates[id] = (sliderStates[id] + dir + total) % total;
+        container.style.transform = `translateX(-${sliderStates[id] * 100}%)`;
+    }
+
+    function openDesc(id) { document.getElementById(id).style.display = "flex"; document.body.style.overflow = "hidden"; }
+    function closeDesc(id) { document.getElementById(id).style.display = "none"; document.body.style.overflow = "auto"; }
+    
+    window.onclick = function(event) {
+        if (event.target.className === 'modal') {
+            event.target.style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+    }
+
+    function order(productName) {
+        const phone = "628815825403";
+        const text = encodeURIComponent("Halo Admin, saya ingin order produk: " + productName);
+        window.open(`https://wa.me/${phone}?text=${text}`);
+    }
+</script>
+
+</body>
+</html>
